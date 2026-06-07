@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✍️ 내돈내산 후기 글 변환기</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; }
+  .caption { color: #666; margin-bottom: 24px; }
+  label { display: block; font-weight: 600; margin: 16px 0 6px; }
+  select, textarea, input[type=text] { width: 100%; padding: 8px; box-sizing: border-box; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; font-family: inherit; }
+  textarea { resize: vertical; }
+  details { margin-top: 16px; border: 1px solid #eee; border-radius: 6px; padding: 8px 12px; }
+  details label { margin-top: 12px; }
+  .radio-group label { display: inline-block; font-weight: normal; margin-right: 16px; }
+  button { margin-top: 20px; padding: 10px 24px; font-size: 1rem; background: #ff4b4b; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #e03e3e; }
+  .error { color: #c0392b; margin-top: 16px; font-weight: 600; }
+  .result { margin-top: 32px; border-top: 1px solid #eee; padding-top: 16px; }
+  pre { background: #f7f7f7; padding: 12px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+  <h1>✍️ 내돈내산 후기 글 변환기</h1>
+  <p class="caption">고객 후기를 '내돈내산' 느낌으로 가공해 블로그·카페용 글로 완성합니다.</p>
+
+  <form method="post">
+    <label for="sample">샘플 후기 불러오기 (선택)</label>
+    <select id="sample" onchange="document.getElementById('review_text').value = this.value === '__direct__' ? '' : this.value;">
+      <option value="__direct__">직접 입력</option>
+      {% for sample in sample_reviews %}
+      <option value="{{ sample }}">{{ sample }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="review_text">고객 후기</label>
+    <textarea id="review_text" name="review_text" rows="5" placeholder="예: 이 제품 정말 좋아요. 사용하기 쉽고 내구성도 좋습니다. 다만 가격이 조금 비싼 편입니다.">{{ review_text }}</textarea>
+
+    <details>
+      <summary>제품 정보 (선택사항)</summary>
+      <label for="product_name">제품명</label>
+      <input type="text" id="product_name" name="product_name" value="{{ product_info.name }}">
+      <label for="product_specs">주요 기능/스펙</label>
+      <input type="text" id="product_specs" name="product_specs" value="{{ product_info.specs }}">
+      <label for="product_price">가격대</label>
+      <input type="text" id="product_price" name="product_price" value="{{ product_info.price }}">
+      <label for="product_target">타겟 고객층</label>
+      <input type="text" id="product_target" name="product_target" value="{{ product_info.target }}">
+    </details>
+
+    <label>출력 플랫폼</label>
+    <div class="radio-group">
+      <label><input type="radio" name="platform" value="블로그" {% if platform == '블로그' %}checked{% endif %}> 블로그</label>
+      <label><input type="radio" name="platform" value="카페" {% if platform == '카페' %}checked{% endif %}> 카페</label>
+    </div>
+
+    <button type="submit">글 생성하기</button>
+  </form>
+
+  {% if error %}
+  <p class="error">{{ error }}</p>
+  {% endif %}
+
+  {% if result %}
+  <div class="result">
+    <h2>생성 결과 ({{ result.platform }})</h2>
+    <label>제목</label>
+    <input type="text" value="{{ result.title }}" readonly>
+    <label>본문</label>
+    <textarea rows="12" readonly>{{ result.body }}</textarea>
+    <label>전체 복사용</label>
+    <pre>[제목]
+{{ result.title }}
+
+[본문]
+{{ result.body }}</pre>
+  </div>
+  {% endif %}
+</body>
+</html>
