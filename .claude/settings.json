@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"C:\\\\Users\\\\moduirum\\\\Documents\\\\project\\\\TEST\"; $job = Start-Job { Set-Location \"C:\\\\Users\\\\moduirum\\\\Documents\\\\project\\\\TEST\"; & py -m streamlit run app.py --server.port 8502 --server.headless true }; Start-Sleep -Seconds 8; \\(Invoke-WebRequest -Uri \"http://localhost:8502\" -UseBasicParsing\\).StatusCode; Stop-Job $job; Remove-Job $job -Force)"
+    ]
+  }
+}

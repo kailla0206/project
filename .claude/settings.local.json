@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"C:\\\\Users\\\\moduirum\\\\Documents\\\\project\\\\TEST\"; py -m streamlit run app.py)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); py -c \"import streamlit as st; from streamlit.runtime.credentials import _get_credential_file_path; print\\(_get_credential_file_path\\(\\)\\)\")",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"C:\\\\Users\\\\moduirum\\\\Documents\\\\project\\\\TEST\"; py -m pip install google-genai)",
+      "PowerShell(Get-Job | Stop-Job -PassThru | Remove-Job -Force; $env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); cd \"C:\\\\Users\\\\moduirum\\\\Documents\\\\project\\\\TEST\"; py -m streamlit run app.py)",
+      "PowerShell(try { \\(Invoke-WebRequest -Uri \"http://localhost:8501\" -UseBasicParsing -TimeoutSec 10\\).StatusCode } catch { \"ERROR: $\\($_.Exception.Message\\)\" })",
+      "PowerShell(winget install Ollama.Ollama --source winget --accept-package-agreements --accept-source-agreements -e)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ollama --version)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); ollama pull exaone3.5:7.8b)",
+      "PowerShell(& python --version 2>&1)",
+      "Read(//c/Users/moduirum/AppData/Local/Programs/Python/**)",
+      "PowerShell(Get-Process -Name \"streamlit\",\"python\",\"python3\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8501 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-CimInstance Win32_Process -Filter \"ProcessId=9200\")",
+      "PowerShell(Stop-Process -Id 9200 -Force)",
+      "PowerShell(Get-Process -Id 9200 -ErrorAction SilentlyContinue)",
+      "Read(//c/Program Files/Git/bin/**)",
+      "PowerShell(winget --version)",
+      "PowerShell(winget install --id Git.Git -e --source winget --accept-package-agreements --accept-source-agreements)",
+      "PowerShell($env:Path = [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"Machine\"\\) + \";\" + [System.Environment]::GetEnvironmentVariable\\(\"Path\",\"User\"\\); git --version)",
+      "PowerShell(git init)",
+      "PowerShell(git add -A)"
+    ]
+  }
+}
